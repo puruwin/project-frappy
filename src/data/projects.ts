@@ -189,7 +189,7 @@ export const projects: Project[] = [
       {
         title: "El resultado",
         paragraphs: [
-          "La web nueva se publicó el 12 de noviembre de 2026. El 20 de noviembre, ocho días después, Search Console mostraba 35 de las 36 páginas del sitemap como «Enviada e indexada», en los tres idiomas y sin tener que solicitarlo a mano. La que faltaba se pidió ese mismo día.",
+          "La web nueva se publicó el 12 de noviembre de 2026. El 20 de noviembre, ocho días después, Search Console mostraba 35 de las 36 páginas del sitemap como «Enviada e indexada», en los tres idiomas y sin tener que solicitarlo a mano. La que faltaba se pidió ese mismo día. En las semanas siguientes, la web ya aparecía en Google con búsquedas en los tres idiomas, desde «limpieza de cristales» hasta «window cleaners near me» o «vindusvask sameie».",
           "Para R.Q., eso significa que por primera vez su negocio existe en Google, y en los tres idiomas de sus clientes. Una semana después del lanzamiento hice una segunda auditoría para fijar el punto de partida real: la web en sí está bien resuelta, y lo que queda por mejorar ya está fuera del código.",
         ],
       },
@@ -216,6 +216,7 @@ export const projects: Project[] = [
     imageAlt: "Captura de la web de RQP Bioclean",
     sources: [
       "Repositorio rqpbioclean.es: docs/02-contexto-rqp-bioclean.md (auditoría del 06-11-2026, competencia, decisiones), docs/dns-antes.md (lanzamiento el 12-11-2026), docs/search-console.md (35 de 36 URLs «Enviada e indexada» el 20-11-2026), docs/03-plan-y-backlog.md (M6.1: ficha de área de servicio; M3.4: enlace con UTM con impresiones), docs/qa-lanzamiento.md (Lighthouse móvil ≥ 95) y docs/seo/2026-11-19-auditoria.",
+      "Search Console, exportación de David del 18-12-2026 (últimos 3 meses): consultas en ES, EN y NO con impresiones. Umami no se usa: los 5 eventos de contacto registrados parecen pruebas o rastreadores.",
       "Captura de la home en español, build de main del 17-12-2026.",
     ],
   },
