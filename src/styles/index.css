@@ -783,6 +783,13 @@ p {
 .detail-block .case-points p {
   margin-top: 8px;
 }
+.detail-block .case-points .case-goal {
+  margin-top: 10px;
+  padding-left: 14px;
+  border-left: 3px solid var(--blue);
+  color: var(--ink);
+  font-size: 0.92rem;
+}
 .detail-block {
   padding-block: 32px;
   border-top: 1px solid var(--line);

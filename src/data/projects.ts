@@ -10,7 +10,7 @@ export interface CaseFact {
 export interface CaseSection {
   title: string;
   paragraphs: string[];
-  points?: { title: string; text: string }[];
+  points?: { title: string; text: string; goal?: string }[];
   closing?: string;
 }
 export interface Project {
@@ -41,7 +41,7 @@ export const projects: Project[] = [
     category: "Presencia",
     title: "De invisible en Google a indexada en tres idiomas en ocho días.",
     summary:
-      "Rehice la web de una empresa de limpieza de cristales de la Costa Blanca y trabajé su SEO local desde cero: una página para cada tipo de cliente, en español, inglés y noruego, con ficha de Google y Search Console.",
+      "Cómo ayudé a R.Q., cristalero en la Costa Blanca, a pasar de una web que Google no veía a estar indexado en español, inglés y noruego en ocho días, con una página para cada tipo de cliente y su ficha de Google.",
     problem:
       "La web anterior nunca se había indexado en Google y tenía enlaces de spam inyectados. Una sola página de servicios hablaba a la vez a todos sus clientes, y solo en español.",
     solution:
@@ -71,16 +71,17 @@ export const projects: Project[] = [
     ],
     story: [
       {
-        title: "El punto de partida",
+        title: "Un cristalero al que Google no encontraba",
         paragraphs: [
-          "RQP Bioclean limpia cristales en la Costa Blanca, de Calpe a Alicante, con base en Polop. Trabaja para hoteles, comunidades de vecinos, locales y viviendas, y muchos de sus clientes particulares son extranjeros con segunda residencia en la zona, buena parte de ellos noruegos.",
-          "Tenía web, pero era como no tenerla. Google nunca la había indexado, así que no aparecía en ninguna búsqueda. Además, alguien había inyectado enlaces de spam en sus páginas principales, uno de ellos dentro del titular de la portada. Y una única página de servicios intentaba hablar a la vez a un director de hotel, a un administrador de fincas y a un propietario noruego: solo en español y con el teléfono escondido en la página de contacto.",
+          "R.Q. lleva más de 25 años limpiando cristales. Empezó en Noruega y hoy trabaja en la Costa Blanca, de Calpe a Alicante, con base en Polop. Sus clientes son hoteles, comunidades de vecinos, locales y viviendas, muchas de ellas de extranjeros con segunda residencia en la zona, buena parte noruegos.",
+          "Cuando hablamos tenía una web, pero no le traía nada. No era una impresión: Google nunca la había indexado, así que para el buscador su negocio no existía. Al revisarla encontré algo peor. Alguien había colado enlaces de spam de relojes de imitación en sus páginas principales, uno de ellos dentro del titular de la portada. Un hotel que entrara a pedir presupuesto se habría encontrado con eso.",
+          "Y aunque hubiera aparecido en Google, la web no le habría ayudado mucho: una sola página de servicios intentaba convencer a la vez a un director de hotel, a un administrador de fincas y a un propietario noruego, solo en español y con el teléfono escondido en la página de contacto.",
         ],
       },
       {
-        title: "Antes de tocar nada, un diagnóstico",
+        title: "Primero, entender dónde se gana al cliente",
         paragraphs: [
-          "Empecé por auditar su presencia en búsqueda y la de la competencia de la zona. De ahí salieron tres conclusiones que marcaron el proyecto:",
+          "Antes de proponerle nada a R.Q., analicé cómo buscan sus clientes y qué hace su competencia. Saqué tres conclusiones que marcaron todo el proyecto:",
         ],
         points: [
           {
@@ -89,7 +90,7 @@ export const projects: Project[] = [
           },
           {
             title: "En inglés y en noruego hay hueco",
-            text: "Solo un competidor directo tenía una página en inglés trabajada de verdad, y ninguno de los que analicé atendía en noruego. Para una clientela extranjera, que le hablen en su idioma pesa a la hora de elegir.",
+            text: "Solo un competidor directo tenía una página en inglés trabajada de verdad, y ninguno de los que analicé atendía en noruego. Justo los idiomas de una buena parte de los clientes de R.Q.",
           },
           {
             title: "Lo que más vale es el mantenimiento",
@@ -97,53 +98,91 @@ export const projects: Project[] = [
           },
         ],
         closing:
-          "Como la web nunca había estado indexada, empezar de cero no costaba posicionamiento. Y como el alojamiento lo controlaba otra empresa, no había forma de garantizar que el agujero del spam quedara cerrado. Por eso propuse una web nueva, en un alojamiento que gestiono yo.",
+          "Con eso sobre la mesa, le propuse a R.Q. empezar de cero. Como su web nunca había estado indexada, cambiarla no le costaba ningún posicionamiento. Y como el alojamiento lo controlaba otra empresa, parchearla no garantizaba que el agujero del spam quedara cerrado. La web nueva vive en un alojamiento que gestiono yo.",
       },
       {
-        title: "Una web que responde a cada cliente, en su idioma",
+        title: "Una web pensada para cada cliente de R.Q.",
         paragraphs: [
-          "Organicé la web por tipo de cliente. Cada página responde a las dudas reales de quien la lee: el hotel quiere saber si se adaptan a su horario antes y durante la temporada; el administrador, si puede pedir un presupuesto para todo el edificio al que los vecinos sumen sus ventanas; el propietario extranjero, si pueden limpiar aunque él no esté en casa.",
-          "Todo está en español, inglés y noruego. No es una traducción palabra por palabra: cada versión está adaptada a quien la lee, y el propio cliente revisó los textos en inglés y en noruego antes de darlos por buenos.",
-          "El contacto está siempre a un toque. WhatsApp y teléfono aparecen en la cabecera de todas las páginas, el mensaje de WhatsApp sale ya escrito en el idioma del visitante y el formulario de presupuesto admite fotos, para poder presupuestar sin desplazarse. Y en lugar de fotos de catálogo, la web enseña vídeos de trabajos reales.",
+          "La pregunta que guió cada decisión fue la misma: ¿qué necesita leer este cliente para escribirle a R.Q.?",
+        ],
+        points: [
+          {
+            title: "Una página para cada tipo de cliente",
+            text: "Hoteles, comunidades, locales y viviendas tienen cada uno su página, con sus dudas reales: el hotel quiere saber si se adaptan a su horario antes y durante la temporada; el administrador, si puede pedir un presupuesto para todo el edificio al que los vecinos sumen sus ventanas; el propietario extranjero, si pueden limpiar aunque no esté en casa.",
+            goal: "que cada cliente encuentre la respuesta sin buscarla y que Google sepa a qué búsqueda responde cada página.",
+          },
+          {
+            title: "Español, inglés y noruego",
+            text: "Las tres versiones dicen lo mismo, pero no son una traducción palabra por palabra: cada una está adaptada a quien la lee. R.Q. revisó personalmente los textos en inglés y en noruego antes de darlos por buenos.",
+            goal: "llegar a su clientela extranjera, que busca en su idioma, y ocupar un hueco que la competencia ha dejado libre.",
+          },
+          {
+            title: "Contacto a un toque",
+            text: "WhatsApp y teléfono están en la cabecera de todas las páginas, y el mensaje de WhatsApp sale ya escrito en el idioma del visitante.",
+            goal: "que pedir presupuesto cueste un toque desde el móvil, que es desde donde le contacta la mayoría.",
+          },
+          {
+            title: "Presupuesto con fotos",
+            text: "El formulario permite adjuntar fotos de las ventanas, la fachada o el escaparate.",
+            goal: "que R.Q. pueda presupuestar sin desplazarse y contestar antes.",
+          },
+          {
+            title: "Trabajos reales y planes de mantenimiento",
+            text: "La web enseña vídeos de trabajos de R.Q. y explica las frecuencias de mantenimiento de cada tipo de cliente.",
+            goal: "demostrar con hechos lo que otros solo prometen y convertir trabajos sueltos en clientes que repiten.",
+          },
+          {
+            title: "Solo lo que es verdad",
+            text: "No hay reseñas inventadas, contadores de clientes ni sellos ecológicos. Cada afirmación de la web la ha confirmado R.Q.",
+            goal: "que nada de lo que lea un cliente se vuelva en contra cuando lo compruebe.",
+          },
         ],
       },
       {
         title: "Cómo trabajé el SEO local",
         paragraphs: [
-          "Una buena web no sirve de nada si Google no entiende qué haces, dónde y para quién. Este fue el trabajo para que lo entienda:",
+          "Una buena web no sirve de nada si Google no entiende qué hace R.Q., dónde y para quién. Este fue el trabajo para que lo entienda:",
         ],
         points: [
           {
             title: "Ficha de Google Business Profile",
-            text: "La ficha está creada como negocio de área de servicio, con la dirección oculta porque el trabajo se hace en casa del cliente, y enlaza a la web con un enlace etiquetado para distinguir las visitas que llegan desde Google Maps. A la semana del lanzamiento, ese enlace ya aparecía en Search Console.",
+            text: "La ficha está creada como negocio de área de servicio, con la dirección oculta porque el trabajo se hace en casa del cliente, y enlaza a la web con un enlace etiquetado. A la semana del lanzamiento, ese enlace ya aparecía en Search Console.",
+            goal: "aparecer en Google Maps, donde se decide la búsqueda local, sin publicar el domicilio de R.Q., y saber qué visitas llegan desde allí.",
           },
           {
             title: "Los mismos datos en todas partes",
-            text: "Nombre, teléfono y zona de trabajo idénticos en la web, en la ficha de Google y en los datos que lee Google. La coherencia de esos datos es una de las señales con las que Google confía en un negocio local.",
+            text: "Nombre, teléfono y zona de trabajo son idénticos en la web, en la ficha de Google y en los datos que lee Google.",
+            goal: "que Google no tenga dudas de que la web y la ficha son el mismo negocio, una de las señales con las que confía en un negocio local.",
           },
           {
             title: "Datos estructurados",
             text: "Cada página le dice a Google, en su propio formato, que RQP Bioclean es un negocio local de Polop que trabaja en los municipios de la zona, y qué servicio concreto describe esa página.",
+            goal: "que Google entienda qué hace, dónde y para quién sin tener que deducirlo.",
           },
           {
             title: "Tres idiomas bien conectados",
-            text: "Cada página indica a Google cuáles son sus versiones en los otros idiomas, para que quien busca en noruego llegue a la página en noruego. Y cada idioma enlaza solo a su idioma: el cliente extranjero nunca acaba en el español a mitad de camino.",
+            text: "Cada página indica a Google cuáles son sus versiones en los otros idiomas, y cada idioma enlaza solo a su idioma.",
+            goal: "que quien busca en noruego llegue a la página en noruego y no acabe en el español a mitad de camino.",
           },
           {
-            title: "Una página para cada búsqueda",
-            text: "Quien busca limpieza de cristales para su hotel llega a la página de hoteles, no a una lista genérica. Los municipios de la zona aparecen en los textos, sin crear una página copiada para cada pueblo, que es lo que Google trata como contenido de relleno.",
+            title: "Una página para cada búsqueda, sin relleno",
+            text: "Los municipios de la zona aparecen en los textos de cada página, sin crear una página copiada para cada pueblo.",
+            goal: "cubrir las búsquedas de cada tipo de cliente sin caer en el contenido duplicado que Google trata como relleno.",
           },
           {
             title: "Fuera el rastro del spam",
-            text: "Las direcciones del spam le responden a Google que ya no existen, para que salgan del índice cuanto antes, y las páginas antiguas que tenían equivalente redirigen a la nueva.",
+            text: "Las direcciones del spam le responden a Google que ya no existen, y las páginas antiguas que tenían equivalente redirigen a la nueva.",
+            goal: "que el pasado de la web no lastre la confianza de Google en el dominio.",
           },
           {
             title: "Search Console desde el primer día",
             text: "Di de alta el dominio en Search Console, envié el mapa del sitio y revisé la indexación página a página. La web también está preparada para avisar a Bing de cada cambio, que es el índice que usan otros buscadores como Copilot.",
+            goal: "comprobar con datos, y no a ojo, que Google y Bing ven la web.",
           },
           {
             title: "Rápida en el móvil y medible",
-            text: "Casi todas las búsquedas de un servicio local se hacen desde el móvil, y antes del lanzamiento la web sacaba 95 o más en rendimiento, accesibilidad, buenas prácticas y SEO. Además está preparada para registrar cada llamada, cada WhatsApp y cada formulario enviado, sin cookies ni banner.",
+            text: "Antes del lanzamiento, la web sacaba 95 o más en rendimiento, accesibilidad, buenas prácticas y SEO en el móvil. Además está preparada para registrar cada llamada, cada WhatsApp y cada formulario enviado, sin cookies ni banner.",
+            goal: "que cargue rápido donde se busca un servicio local y que R.Q. sepa cuántos contactos le trae la web.",
           },
         ],
       },
@@ -151,13 +190,13 @@ export const projects: Project[] = [
         title: "El resultado",
         paragraphs: [
           "La web nueva se publicó el 12 de noviembre de 2026. El 20 de noviembre, ocho días después, Search Console mostraba 35 de las 36 páginas del sitemap como «Enviada e indexada», en los tres idiomas y sin tener que solicitarlo a mano. La que faltaba se pidió ese mismo día.",
-          "Una semana después del lanzamiento hice una segunda auditoría para fijar el punto de partida real. La web en sí está bien resuelta: rápida, limpia y sin errores en los idiomas. Lo que queda por subir ya está fuera del código.",
+          "Para R.Q., eso significa que por primera vez su negocio existe en Google, y en los tres idiomas de sus clientes. Una semana después del lanzamiento hice una segunda auditoría para fijar el punto de partida real: la web en sí está bien resuelta, y lo que queda por mejorar ya está fuera del código.",
         ],
       },
       {
         title: "Lo que viene ahora",
         paragraphs: [
-          "El SEO local no termina con el lanzamiento. Los siguientes pasos son las reseñas, con un mensaje de WhatsApp en español, inglés y noruego para pedirlas al terminar cada trabajo, y el alta con los mismos datos en directorios y guías para residentes extranjeros. Como sigo gestionando la web y el alojamiento, cada mejora se publica sin intermediarios.",
+          "R.Q. ya tiene la base. Los siguientes pasos son las reseñas, con un mensaje de WhatsApp en español, inglés y noruego para pedirlas al terminar cada trabajo, y el alta con los mismos datos en directorios y guías para residentes extranjeros. Como sigo gestionando su web y su alojamiento, cada mejora se publica sin intermediarios.",
         ],
       },
     ],

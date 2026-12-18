@@ -101,6 +101,11 @@ const solutionPath =
                         <li>
                           <h3>{point.title}</h3>
                           <p>{point.text}</p>
+                          {point.goal && (
+                            <p class="case-goal">
+                              <strong>Objetivo:</strong> {point.goal}
+                            </p>
+                          )}
                         </li>
                       ))}
                     </ul>
