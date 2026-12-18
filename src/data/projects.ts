@@ -2,6 +2,7 @@ import type { ImageMetadata } from "astro";
 import bravo from "../assets/bravo.webp";
 import av from "../assets/av.webp";
 import paloma from "../assets/paloma-blanca.webp";
+import rqp from "../assets/rqp-bioclean.webp";
 export interface Project {
   slug: string;
   name: string;
@@ -20,6 +21,34 @@ export interface Project {
 }
 // Las fuentes son notas editoriales internas; no son testimonios ni métricas de analítica.
 export const projects: Project[] = [
+  {
+    slug: "rqp-bioclean",
+    name: "RQP Bioclean",
+    category: "Presencia",
+    title: "De una web invisible en Google a estar indexada en tres idiomas.",
+    summary:
+      "Una web nueva en español, inglés y noruego para una empresa de limpieza de cristales de la Costa Blanca, con una página para cada tipo de cliente.",
+    problem:
+      "RQP Bioclean limpia cristales de hoteles, comunidades de vecinos, locales y viviendas, con mucha clientela extranjera. Su web anterior nunca había llegado a indexarse en Google y, además, tenía enlaces de spam inyectados. Una sola página de servicios intentaba hablar a la vez a todos sus clientes, y solo en español.",
+    solution:
+      "Hice una web nueva desde cero en español, inglés y noruego, con una página para hoteles, otra para comunidades, otra para locales y otra para viviendas, cada una con sus dudas y sus vídeos de trabajos reales. WhatsApp, teléfono y un formulario de presupuesto con fotos están en todas las páginas. Me encargo también del alojamiento: retiré las rutas del spam para que Google las saque del índice y la web mide los contactos que recibe.",
+    result:
+      "La web se publicó el 12 de noviembre de 2026. Ocho días después, Search Console mostraba como indexadas 35 de las 36 páginas del sitemap, en los tres idiomas, sin tener que solicitarlo a mano.",
+    deliverables: [
+      "Web en español, inglés y noruego",
+      "Una página por tipo de cliente: hoteles, comunidades, locales y viviendas",
+      "Formulario de presupuesto con fotos, WhatsApp y teléfono",
+      "Limpieza del spam heredado y alojamiento gestionado",
+      "Search Console y medición de contactos",
+    ],
+    url: "https://rqpbioclean.es/",
+    image: rqp,
+    imageAlt: "Captura de la web de RQP Bioclean",
+    sources: [
+      "Repositorio rqpbioclean.es: auditoría de noviembre de 2026 (spam en la web antigua, sin indexar), docs/dns-antes.md (lanzamiento el 12-11-2026) y docs/search-console.md (35 de 36 URLs «Enviada e indexada» el 20-11-2026).",
+      "Captura de la home en español, build de main del 17-12-2026.",
+    ],
+  },
   {
     slug: "bravo-trabajos-verticales",
     name: "Bravo Trabajos Verticales",

@@ -304,6 +304,7 @@ const routes = [
   "/soluciones/automatizacion/",
   "/soluciones/sistemas-a-medida/",
   "/proyectos/",
+  "/proyectos/rqp-bioclean/",
   "/proyectos/bravo-trabajos-verticales/",
   "/proyectos/menu-hub/",
   "/proyectos/av-mantenimiento-integral/",

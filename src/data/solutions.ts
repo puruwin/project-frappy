@@ -41,7 +41,11 @@ export const solutions: Solution[] = [
       "Por ejemplo: una empresa de mantenimiento necesita explicar sus servicios, mostrar su zona de trabajo y facilitar que le pidan presupuesto desde el móvil.",
     boundary:
       "Primero revisamos lo que ya tienes. A veces basta con recuperar o mejorar tu web actual; no siempre hace falta empezar de cero.",
-    projectSlugs: ["bravo-trabajos-verticales", "av-mantenimiento-integral"],
+    projectSlugs: [
+      "rqp-bioclean",
+      "bravo-trabajos-verticales",
+      "av-mantenimiento-integral",
+    ],
   },
   {
     slug: "automatizacion",
