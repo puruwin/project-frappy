@@ -68,24 +68,60 @@ const solutionPath =
       </div>
     )
   }
+  {
+    project.facts && (
+      <div class="wrap">
+        <dl class="case-facts">
+          {project.facts.map((fact) => (
+            <div>
+              <dt>{fact.value}</dt>
+              <dd>{fact.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+    )
+  }
   <section class="section">
-    <div class="wrap detail-grid">
+    <div
+      class:list={["wrap detail-grid", { "detail-grid--story": project.story }]}
+    >
       <div>
         {
-          [
-            { title: "El problema", text: project.problem },
-            { title: "La solución", text: project.solution },
-            { title: "El resultado", text: project.result },
-          ].map((block) => (
-            <section class="detail-block">
-              <>
-                <h2>{block.title}</h2>
-                <p>{block.text}</p>
-              </>
-            </section>
-          ))
+          project.story
+            ? project.story.map((block) => (
+                <section class="detail-block">
+                  <h2>{block.title}</h2>
+                  {block.paragraphs.map((text) => (
+                    <p>{text}</p>
+                  ))}
+                  {block.points && (
+                    <ul class="case-points">
+                      {block.points.map((point) => (
+                        <li>
+                          <h3>{point.title}</h3>
+                          <p>{point.text}</p>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {block.closing && <p>{block.closing}</p>}
+                </section>
+              ))
+            : [
+                { title: "El problema", text: project.problem },
+                { title: "La solución", text: project.solution },
+                { title: "El resultado", text: project.result },
+              ].map((block) => (
+                <section class="detail-block">
+                  <>
+                    <h2>{block.title}</h2>
+                    <p>{block.text}</p>
+                  </>
+                </section>
+              ))
         }
-      </div><aside>
+      </div><aside class:list={{ "case-aside": project.story }}>
         <span class="eyebrow">Qué incluyó el trabajo</span><ul
           class="problem-list"
         >

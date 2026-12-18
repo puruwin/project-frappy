@@ -3,6 +3,16 @@ import bravo from "../assets/bravo.webp";
 import av from "../assets/av.webp";
 import paloma from "../assets/paloma-blanca.webp";
 import rqp from "../assets/rqp-bioclean.webp";
+export interface CaseFact {
+  value: string;
+  label: string;
+}
+export interface CaseSection {
+  title: string;
+  paragraphs: string[];
+  points?: { title: string; text: string }[];
+  closing?: string;
+}
 export interface Project {
   slug: string;
   name: string;
@@ -18,6 +28,10 @@ export interface Project {
   image?: ImageMetadata;
   imageAlt?: string;
   sources: string[];
+  /** Cifras clave bajo la captura. Solo datos verificables. */
+  facts?: CaseFact[];
+  /** Si existe, sustituye a los bloques problema/solución/resultado en la ficha. */
+  story?: CaseSection[];
 }
 // Las fuentes son notas editoriales internas; no son testimonios ni métricas de analítica.
 export const projects: Project[] = [
@@ -25,27 +39,144 @@ export const projects: Project[] = [
     slug: "rqp-bioclean",
     name: "RQP Bioclean",
     category: "Presencia",
-    title: "De una web invisible en Google a estar indexada en tres idiomas.",
+    title: "De invisible en Google a indexada en tres idiomas en ocho días.",
     summary:
-      "Una web nueva en español, inglés y noruego para una empresa de limpieza de cristales de la Costa Blanca, con una página para cada tipo de cliente.",
+      "Rehice la web de una empresa de limpieza de cristales de la Costa Blanca y trabajé su SEO local desde cero: una página para cada tipo de cliente, en español, inglés y noruego, con ficha de Google y Search Console.",
     problem:
-      "RQP Bioclean limpia cristales de hoteles, comunidades de vecinos, locales y viviendas, con mucha clientela extranjera. Su web anterior nunca había llegado a indexarse en Google y, además, tenía enlaces de spam inyectados. Una sola página de servicios intentaba hablar a la vez a todos sus clientes, y solo en español.",
+      "La web anterior nunca se había indexado en Google y tenía enlaces de spam inyectados. Una sola página de servicios hablaba a la vez a todos sus clientes, y solo en español.",
     solution:
-      "Hice una web nueva desde cero en español, inglés y noruego, con una página para hoteles, otra para comunidades, otra para locales y otra para viviendas, cada una con sus dudas y sus vídeos de trabajos reales. WhatsApp, teléfono y un formulario de presupuesto con fotos están en todas las páginas. Me encargo también del alojamiento: retiré las rutas del spam para que Google las saque del índice y la web mide los contactos que recibe.",
+      "Una web nueva en español, inglés y noruego, con una página por tipo de cliente, contacto a un toque y un trabajo de SEO local completo: ficha de Google, datos estructurados, idiomas bien enlazados y Search Console.",
     result:
-      "La web se publicó el 12 de noviembre de 2026. Ocho días después, Search Console mostraba como indexadas 35 de las 36 páginas del sitemap, en los tres idiomas, sin tener que solicitarlo a mano.",
+      "La web se publicó el 12 de noviembre de 2026. Ocho días después, Search Console mostraba como indexadas 35 de las 36 páginas del sitemap.",
+    facts: [
+      {
+        value: "8 días",
+        label: "del lanzamiento a tener 35 de 36 páginas indexadas en Google",
+      },
+      {
+        value: "3 idiomas",
+        label:
+          "español, inglés y noruego, con la misma información en los tres",
+      },
+      {
+        value: "4 páginas",
+        label:
+          "una por tipo de cliente: hoteles, comunidades, locales y viviendas",
+      },
+      {
+        value: "95+",
+        label:
+          "en las cuatro notas de Lighthouse en móvil antes del lanzamiento",
+      },
+    ],
+    story: [
+      {
+        title: "El punto de partida",
+        paragraphs: [
+          "RQP Bioclean limpia cristales en la Costa Blanca, de Calpe a Alicante, con base en Polop. Trabaja para hoteles, comunidades de vecinos, locales y viviendas, y muchos de sus clientes particulares son extranjeros con segunda residencia en la zona, buena parte de ellos noruegos.",
+          "Tenía web, pero era como no tenerla. Google nunca la había indexado, así que no aparecía en ninguna búsqueda. Además, alguien había inyectado enlaces de spam en sus páginas principales, uno de ellos dentro del titular de la portada. Y una única página de servicios intentaba hablar a la vez a un director de hotel, a un administrador de fincas y a un propietario noruego: solo en español y con el teléfono escondido en la página de contacto.",
+        ],
+      },
+      {
+        title: "Antes de tocar nada, un diagnóstico",
+        paragraphs: [
+          "Empecé por auditar su presencia en búsqueda y la de la competencia de la zona. De ahí salieron tres conclusiones que marcaron el proyecto:",
+        ],
+        points: [
+          {
+            title: "En español, la batalla está en el mapa",
+            text: "Para «limpieza de cristales Benidorm», los resultados normales de Google los copan directorios como habitissimo o Cronoshare, que venden el mismo contacto a varias empresas. Donde un negocio local puede ganar es en Google Maps.",
+          },
+          {
+            title: "En inglés y en noruego hay hueco",
+            text: "Solo un competidor directo tenía una página en inglés trabajada de verdad, y ninguno de los que analicé atendía en noruego. Para una clientela extranjera, que le hablen en su idioma pesa a la hora de elegir.",
+          },
+          {
+            title: "Lo que más vale es el mantenimiento",
+            text: "Hoteles y comunidades necesitan limpiezas periódicas, y casi ningún competidor vende planes de mantenimiento ni enseña trabajos reales. La web antigua apenas lo mencionaba.",
+          },
+        ],
+        closing:
+          "Como la web nunca había estado indexada, empezar de cero no costaba posicionamiento. Y como el alojamiento lo controlaba otra empresa, no había forma de garantizar que el agujero del spam quedara cerrado. Por eso propuse una web nueva, en un alojamiento que gestiono yo.",
+      },
+      {
+        title: "Una web que responde a cada cliente, en su idioma",
+        paragraphs: [
+          "Organicé la web por tipo de cliente. Cada página responde a las dudas reales de quien la lee: el hotel quiere saber si se adaptan a su horario antes y durante la temporada; el administrador, si puede pedir un presupuesto para todo el edificio al que los vecinos sumen sus ventanas; el propietario extranjero, si pueden limpiar aunque él no esté en casa.",
+          "Todo está en español, inglés y noruego. No es una traducción palabra por palabra: cada versión está adaptada a quien la lee, y el propio cliente revisó los textos en inglés y en noruego antes de darlos por buenos.",
+          "El contacto está siempre a un toque. WhatsApp y teléfono aparecen en la cabecera de todas las páginas, el mensaje de WhatsApp sale ya escrito en el idioma del visitante y el formulario de presupuesto admite fotos, para poder presupuestar sin desplazarse. Y en lugar de fotos de catálogo, la web enseña vídeos de trabajos reales.",
+        ],
+      },
+      {
+        title: "Cómo trabajé el SEO local",
+        paragraphs: [
+          "Una buena web no sirve de nada si Google no entiende qué haces, dónde y para quién. Este fue el trabajo para que lo entienda:",
+        ],
+        points: [
+          {
+            title: "Ficha de Google Business Profile",
+            text: "La ficha está creada como negocio de área de servicio, con la dirección oculta porque el trabajo se hace en casa del cliente, y enlaza a la web con un enlace etiquetado para distinguir las visitas que llegan desde Google Maps. A la semana del lanzamiento, ese enlace ya aparecía en Search Console.",
+          },
+          {
+            title: "Los mismos datos en todas partes",
+            text: "Nombre, teléfono y zona de trabajo idénticos en la web, en la ficha de Google y en los datos que lee Google. La coherencia de esos datos es una de las señales con las que Google confía en un negocio local.",
+          },
+          {
+            title: "Datos estructurados",
+            text: "Cada página le dice a Google, en su propio formato, que RQP Bioclean es un negocio local de Polop que trabaja en los municipios de la zona, y qué servicio concreto describe esa página.",
+          },
+          {
+            title: "Tres idiomas bien conectados",
+            text: "Cada página indica a Google cuáles son sus versiones en los otros idiomas, para que quien busca en noruego llegue a la página en noruego. Y cada idioma enlaza solo a su idioma: el cliente extranjero nunca acaba en el español a mitad de camino.",
+          },
+          {
+            title: "Una página para cada búsqueda",
+            text: "Quien busca limpieza de cristales para su hotel llega a la página de hoteles, no a una lista genérica. Los municipios de la zona aparecen en los textos, sin crear una página copiada para cada pueblo, que es lo que Google trata como contenido de relleno.",
+          },
+          {
+            title: "Fuera el rastro del spam",
+            text: "Las direcciones del spam le responden a Google que ya no existen, para que salgan del índice cuanto antes, y las páginas antiguas que tenían equivalente redirigen a la nueva.",
+          },
+          {
+            title: "Search Console desde el primer día",
+            text: "Di de alta el dominio en Search Console, envié el mapa del sitio y revisé la indexación página a página. La web también está preparada para avisar a Bing de cada cambio, que es el índice que usan otros buscadores como Copilot.",
+          },
+          {
+            title: "Rápida en el móvil y medible",
+            text: "Casi todas las búsquedas de un servicio local se hacen desde el móvil, y antes del lanzamiento la web sacaba 95 o más en rendimiento, accesibilidad, buenas prácticas y SEO. Además está preparada para registrar cada llamada, cada WhatsApp y cada formulario enviado, sin cookies ni banner.",
+          },
+        ],
+      },
+      {
+        title: "El resultado",
+        paragraphs: [
+          "La web nueva se publicó el 12 de noviembre de 2026. El 20 de noviembre, ocho días después, Search Console mostraba 35 de las 36 páginas del sitemap como «Enviada e indexada», en los tres idiomas y sin tener que solicitarlo a mano. La que faltaba se pidió ese mismo día.",
+          "Una semana después del lanzamiento hice una segunda auditoría para fijar el punto de partida real. La web en sí está bien resuelta: rápida, limpia y sin errores en los idiomas. Lo que queda por subir ya está fuera del código.",
+        ],
+      },
+      {
+        title: "Lo que viene ahora",
+        paragraphs: [
+          "El SEO local no termina con el lanzamiento. Los siguientes pasos son las reseñas, con un mensaje de WhatsApp en español, inglés y noruego para pedirlas al terminar cada trabajo, y el alta con los mismos datos en directorios y guías para residentes extranjeros. Como sigo gestionando la web y el alojamiento, cada mejora se publica sin intermediarios.",
+        ],
+      },
+    ],
     deliverables: [
-      "Web en español, inglés y noruego",
-      "Una página por tipo de cliente: hoteles, comunidades, locales y viviendas",
+      "Diagnóstico de presencia en búsqueda y competencia",
+      "Web nueva en español, inglés y noruego",
+      "Una página por tipo de cliente",
       "Formulario de presupuesto con fotos, WhatsApp y teléfono",
-      "Limpieza del spam heredado y alojamiento gestionado",
-      "Search Console y medición de contactos",
+      "Ficha de Google Business Profile",
+      "Datos estructurados, idiomas enlazados y mapa del sitio",
+      "Search Console y seguimiento de la indexación",
+      "Limpieza del spam heredado",
+      "Alojamiento y mantenimiento de la web",
     ],
     url: "https://rqpbioclean.es/",
     image: rqp,
     imageAlt: "Captura de la web de RQP Bioclean",
     sources: [
-      "Repositorio rqpbioclean.es: auditoría de noviembre de 2026 (spam en la web antigua, sin indexar), docs/dns-antes.md (lanzamiento el 12-11-2026) y docs/search-console.md (35 de 36 URLs «Enviada e indexada» el 20-11-2026).",
+      "Repositorio rqpbioclean.es: docs/02-contexto-rqp-bioclean.md (auditoría del 06-11-2026, competencia, decisiones), docs/dns-antes.md (lanzamiento el 12-11-2026), docs/search-console.md (35 de 36 URLs «Enviada e indexada» el 20-11-2026), docs/03-plan-y-backlog.md (M6.1: ficha de área de servicio; M3.4: enlace con UTM con impresiones), docs/qa-lanzamiento.md (Lighthouse móvil ≥ 95) y docs/seo/2026-11-19-auditoria.",
       "Captura de la home en español, build de main del 17-12-2026.",
     ],
   },
