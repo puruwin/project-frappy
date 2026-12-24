@@ -24,6 +24,7 @@ Se contrastó el sitemap publicado en https://creativefrappe.com/sitemap.xml el 
 | `/portfolio`                         | 301 a `/proyectos`                                                 |
 | `/portfolio/bravo-verticales`        | 301 a `/proyectos/bravo-trabajos-verticales` (antiguo enlace roto) |
 | `/card`                              | 301 a `/linktree`, URL estable para el QR de las tarjetas          |
+| `/furgo`                             | 302 a la portada con UTM; QR impreso en una furgoneta              |
 | `/linktree`                          | Tarjeta digital de contacto (`noindex, follow`)                    |
 | `/desarrollo-web-benidorm`           | Conservada y adaptada                                              |
 | `/diseno-web-benidorm`               | Conservada y adaptada                                              |

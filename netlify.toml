@@ -30,3 +30,7 @@
   from = "/card"
   to = "/linktree"
   status = 301
+[[redirects]]
+  from = "/furgo"
+  to = "/?utm_source=furgoneta&utm_medium=qr"
+  status = 302

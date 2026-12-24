@@ -452,6 +452,12 @@ test("narrow mobile and tablet retain readable layouts without overflow", async 
 });
 
 test("migration destinations exist and Hostinger redirects are permanent without chains", async () => {
+  // Printed QR codes stay temporary so their destination can change.
+  const qrRedirect = {
+    from: "/furgo",
+    to: "/?utm_source=furgoneta&utm_medium=qr",
+    status: 302,
+  };
   const rules = readFileSync("netlify.toml", "utf8")
     .split("[[redirects]]")
     .slice(1)
@@ -465,8 +471,9 @@ test("migration destinations exist and Hostinger redirects are permanent without
     to: "/linktree",
     status: 301,
   });
+  expect(rules).toContainEqual(qrRedirect);
   const sources = new Set(rules.map((rule) => rule.from));
-  for (const rule of rules) {
+  for (const rule of rules.filter(({ from }) => from !== qrRedirect.from)) {
     expect(rule.status).toBe(301);
     expect(sources.has(rule.to)).toBe(false);
     expect(existsSync(resolve("dist", `.${rule.to}`, "index.html"))).toBe(true);
@@ -491,8 +498,11 @@ test("migration destinations exist and Hostinger redirects are permanent without
     to: "/linktree/",
     status: 301,
   });
+  expect(hostingerRules).toContainEqual(qrRedirect);
   const hostingerSources = new Set(hostingerRules.map((rule) => rule.from));
-  for (const rule of hostingerRules) {
+  for (const rule of hostingerRules.filter(
+    ({ from }) => from !== qrRedirect.from,
+  )) {
     expect(rule.status).toBe(301);
     expect(hostingerSources.has(rule.to.replace(/\/$/, ""))).toBe(false);
     expect(existsSync(resolve("dist", `.${rule.to}`, "index.html"))).toBe(true);
